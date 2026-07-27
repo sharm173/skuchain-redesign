@@ -194,6 +194,8 @@
   .btn-ghost:hover { border-color: var(--ledger); color: var(--ledger-strong); }
 
   /* ---------- DLPC document card ---------- */
+  .hero-side { max-width: 420px; margin-left: auto; width: 100%; }
+  @media (max-width: 899px) { .hero-side { margin-left: 0; } }
   .doc {
     background: var(--card);
     border: 1px solid var(--card-edge);
@@ -265,29 +267,12 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { .stamp { opacity: 1; } }
-
-  /* block strip under the doc */
-  .chainstrip {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    margin-top: 22px;
+  .doc-caption {
     font-family: var(--mono);
-    font-size: .64rem;
+    font-size: .66rem;
     color: var(--ink-soft);
-    overflow-x: auto;
-    padding-bottom: 4px;
+    margin: 14px 0 0;
   }
-  .block {
-    border: 1px solid var(--card-edge);
-    background: var(--card);
-    border-radius: 2px;
-    padding: 6px 10px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .block b { color: var(--ledger-strong); font-weight: 400; }
-  .link-line { width: 26px; height: 1px; background: var(--ink-soft); flex-shrink: 0; opacity: .5; }
 
   /* ---------- stat strip ---------- */
   .stats {
@@ -446,19 +431,15 @@
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
     </div>
-    <div>
+    <div class="hero-side">
       <div class="doc" aria-label="Sample Distributed Ledger Payment Commitment document">
         <div class="doc-head">
           <span class="doc-title">DLPC · Payment Commitment</span>
           <span class="doc-no">№ 2026-07-0143</span>
         </div>
         <dl>
-          <dt>Obligor</dt><dd>Meridian Retail Group</dd>
-          <dt>Beneficiary</dt><dd>Hyland Components Ltd</dd>
           <dt>Collateral</dt><dd>SKU-88412 · 12,000 units · Popcode</dd>
-          <dt>Token</dt><dd>ERC-1155 · fractional · qty 12000</dd>
-          <dt>Amount</dt><dd>USD 486,000.00</dd>
-          <dt>Maturity</dt><dd>2026-09-15 · net 60</dd>
+          <dt>Amount</dt><dd>USD 486,000.00 · net 60</dd>
           <dt>Proof</dt><dd class="hash">0x8f3a…c41e · anchored on-ledger</dd>
         </dl>
         <div class="doc-foot">
@@ -466,16 +447,7 @@
           <span class="stamp" id="stamp">Committed</span>
         </div>
       </div>
-      <div class="chainstrip" aria-hidden="true">
-        <span class="block">#4471 <b>goods received</b></span>
-        <span class="link-line"></span>
-        <span class="block">#4472 <b>popcode minted</b></span>
-        <span class="link-line"></span>
-        <span class="block">#4473 <b>dlpc committed</b></span>
-        <span class="link-line"></span>
-        <span class="block">#4474 <b>supplier paid</b></span>
-      </div>
-      <p style="font-family: var(--mono); font-size: .66rem; color: var(--ink-soft); margin: 14px 0 0; max-width: 48ch;">↑ A payment commitment on the Skuchain ledger: signed by both parties, backed by tagged goods, visible to the lender.</p>
+      <p class="doc-caption">A payment commitment on the Skuchain ledger — signed by both parties, backed by tagged goods.</p>
     </div>
   </section>
 
